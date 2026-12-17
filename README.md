@@ -1,69 +1,62 @@
-# Persian Wikipedia RAG: retrieval, fine-tuning and evaluation
+# Persian Wikipedia RAG
 
-Graduate coursework by Alireza Kazemifard. This repository documents a Persian question-answering research pipeline comparing a pretrained multilingual E5 retriever against a domain-fine-tuned version, with FAISS retrieval and an identical answer generator. It is an experimental notebook project, not a deployed chatbot.
+A Persian-language retrieval-augmented generation (RAG) research project investigating how domain-specific fine-tuning of a multilingual dense retriever affects retrieval quality and grounded question answering. The experiments compare pretrained and fine-tuned E5 under a shared corpus, retrieval pipeline, and answer generator.
+
+**Author:** Alireza Kazemifard · Graduate research coursework in computer engineering
+
+## Overview
+
+- Persian corpus normalization, sentence-aware chunking and document-level splits.
+- Evidence-grounded question generation and hybrid quality auditing.
+- Dense retrieval using multilingual E5 and FAISS.
+- Retriever fine-tuning with validation-based checkpoint selection.
+- End-to-end Persian question answering, RAGAS evaluation and paired statistical analysis.
+- External evaluation to examine generalization beyond the internal benchmark.
 
 ## Pipeline
 
 ```mermaid
 flowchart TD
     A[1. Persian Wikipedia corpus] --> B[2. Query and QA generation + audit]
-    B --> C[3. Baseline E5 retrieval]
-    B --> D[4. E5 fine-tuning and validation selection]
-    C --> E[5. RAG generation and RAGAS]
+    B --> C[3. Baseline retrieval]
+    B --> D[4. E5 fine-tuning]
+    C --> E[5. RAG and RAGAS evaluation]
     D --> E
     E --> F[6. Paired analysis]
-    D --> G[7. External test]
+    D --> G[7. External evaluation]
     A --> G
 ```
 
 | Stage | Notebook(s) | Main input | Output / purpose |
 |---|---|---|---|
-| 1 | `notebooks/stage1/01-prepare-corpus-v5-clean-chunking.ipynb` | Persian Wikipedia text files | Normalized text; sentence-based chunks, document-level splits, duplicate audit |
-| 2a | `notebooks/stage2/02a_generate_query_passage_pairs_deepseek_strict.ipynb` | Corpus, document splits | DeepSeek-generated training/validation/test query-passage pairs and initial RAG questions |
-| 2b | `notebooks/stage2/02b_generate_rag_test_set_deepseek_strict.ipynb` | Corpus test split, internal test pairs if available | Independent 200-question RAG evaluation set; rules and LLM judging |
-| 2c | `notebooks/stage2/02c_stage2_quality_audit_filter.ipynb` | Generated pairs and RAG questions | Rule-based and semantic audit, confirmed rejection and top-up; final 200-question file subsequently manually corrected |
-| 3 | `notebooks/stage3/03_baseline_retrieval_faiss.ipynb` | Audited pairs, corpus, optional QA set | Normalized embeddings and FAISS IndexFlatIP; Recall, MRR, nDCG, MAP |
-| 4 | `notebooks/stage4/04_finetune_e5_best_epoch_validation.ipynb` | Audited pairs and corpus | E5 fine-tuning, validation MRR@10 checkpoint selection (epoch 2 in saved run), internal test comparison, model ZIP |
-| 5 | `notebooks/stage5/05_rag_generation_ragas_v8.ipynb` | Corpus, corrected 200-question test, trained checkpoint | Top-3 retrieval, Persian answers with GPT-4o-mini, RAGAS metrics using Grok-4.1 Fast Reasoning |
-| 6 | `notebooks/stage6/06_final_analysis_v8_report_assets.ipynb` | Complete Stage 5 results directory or ZIP | Paired retrieval transitions, McNemar test, per-question diagnostics, plots and examples |
-| 7 | `notebooks/stage7/07_external_test_evaluation.ipynb` | Corpus, checkpoint, instructor's 100-question external test | Approximate retrieval evaluation and RAGAS; external generalization analysis |
+| 1 | [01-prepare-corpus-v5-clean-chunking.ipynb](notebooks/stage1/01-prepare-corpus-v5-clean-chunking.ipynb) | Persian Wikipedia text files | Normalized text; sentence-based chunks, document-level splits, duplicate audit |
+| 2a | [02a_generate_query_passage_pairs_deepseek_strict.ipynb](notebooks/stage2/02a_generate_query_passage_pairs_deepseek_strict.ipynb) | Corpus, document splits | DeepSeek-generated training/validation/test query-passage pairs and initial RAG questions |
+| 2b | [02b_generate_rag_test_set_deepseek_strict.ipynb](notebooks/stage2/02b_generate_rag_test_set_deepseek_strict.ipynb) | Corpus test split, internal test pairs if available | Independent 200-question RAG evaluation set; rules and LLM judging |
+| 2c | [02c_stage2_quality_audit_filter.ipynb](notebooks/stage2/02c_stage2_quality_audit_filter.ipynb) | Generated pairs and RAG questions | Rule-based and semantic audit, confirmed rejection and top-up; final 200-question file subsequently manually corrected |
+| 3 | [03_baseline_retrieval_faiss.ipynb](notebooks/stage3/03_baseline_retrieval_faiss.ipynb) | Audited pairs, corpus, optional QA set | Normalized embeddings and FAISS IndexFlatIP; Recall, MRR, nDCG, MAP |
+| 4 | [04_finetune_e5_best_epoch_validation.ipynb](notebooks/stage4/04_finetune_e5_best_epoch_validation.ipynb) | Audited pairs and corpus | E5 fine-tuning, validation MRR@10 checkpoint selection (epoch 2 in saved run), internal test comparison, model ZIP |
+| 5 | [05_rag_generation_ragas_v8.ipynb](notebooks/stage5/05_rag_generation_ragas_v8.ipynb) | Corpus, corrected 200-question test, trained checkpoint | Top-3 retrieval, Persian answers with GPT-4o-mini, RAGAS metrics using Grok-4.1 Fast Reasoning |
+| 6 | [06_final_analysis_v8_report_assets.ipynb](notebooks/stage6/06_final_analysis_v8_report_assets.ipynb) | Complete Stage 5 results directory or ZIP | Paired retrieval transitions, McNemar test, per-question diagnostics, plots and examples |
+| 7 | [07_external_test_evaluation.ipynb](notebooks/stage7/07_external_test_evaluation.ipynb) | Corpus, checkpoint, instructor's 100-question external test | Approximate retrieval evaluation and RAGAS; external generalization analysis |
 
-Stages 2a/2b/2c have been renamed to reflect their actual notebook contents; the original filenames were misleading. The original notebooks' computational methods are retained, except for hiding credential prefixes and preferring the corrected RAG question file at Stages 3/4 if it is available. The saved Stage 3/4 RAG-split results may reflect the older question file, so do not compare them directly with Stage 5 as if the questions were identical.
+## Experimental setup
 
-## Data and protocol
+| Component | Configuration |
+|---|---|
+| Corpus | 2,777 Persian Wikipedia documents; 50,035 passages |
+| Core document splits | 400 train / 50 validation / 50 test |
+| Supervised query-passage pairs | 4,984 train / 347 validation / 449 test |
+| Evaluation | 200 internal RAG questions; 100 external questions |
+| Retriever | `intfloat/multilingual-e5-base` |
+| Index | FAISS `IndexFlatIP` with normalized embeddings |
+| Fine-tuning | 5 epochs maximum; batch size 16; learning rate 2e-5; validation MRR@10 selection |
+| Selected checkpoint | Epoch 2 |
+| Generation | `gpt-4o-mini`, top 3 retrieved contexts |
+| Evaluation judge | `grok-4-1-fast-reasoning` via RAGAS |
 
-- Source: [Persian Wikipedia Dataset](https://www.kaggle.com/datasets/miladfa7/persian-wikipedia-dataset), with source project [miladfa7/Persian-Wikipedia-Dataset](https://github.com/miladfa7/Persian-Wikipedia-Dataset).
-- 2,777 source documents represented in 50,035 passages. Core documents: 400 training, 50 validation, 50 test; 2,277 additional corpus-only documents. Non-overlapping sentence chunks target 60 words (30–120 words accepted).
-- Final audited pairs: 4,984 training, 347 validation, 449 internal test; corrected RAG test: 200 questions.
-- The full corpus is the retrieval search space; document splitting separates supervised query-passage sets, not the retrieval index. Stage 4 selects a checkpoint using validation MRR@10 (not test metrics). This does not prove that all semantic overlap or LLM pretraining leakage is absent.
-- `results/dataset_integrity_audit.json` contains an independent ID-level check of the supplied archive: no shared document IDs across splits, no missing passage references or split/document mismatches. It does not validate every question/answer semantically.
+The document splits govern supervised training and evaluation; the complete corpus is indexed for retrieval. ID-level integrity checks found no shared core document IDs between splits or invalid passage references. See [dataset integrity audit](results/dataset_integrity_audit.json).
 
-## Reproduce on Kaggle
-
-The notebooks are Kaggle-oriented; they are not a one-command local pipeline. Use a separate notebook session for each stage (especially stages 5 and 7, whose install cells pin legacy RAGAS/LangChain versions and may alter FAISS). Enable Internet for downloading models and dependencies; GPU is strongly recommended for stages 3–5 and 7. Some stages consume paid LLM API calls. Review limits before running. Use the Kaggle Secret `AVALAI_API_KEY` for stages 2, 5 and 7; no key is included. The historical endpoint is `https://api.avalai.org/v1`; model availability and credentials must be checked separately. Never paste credentials into notebooks. Stage 6 does not require paid API calls.
-
-### Route A — reuse the archived data
-
-If you have access to the original coursework ZIP (`403532007-RAG-Project.zip`), extract the required input files locally using Python 3.10+:
-
-```bash
-python scripts/prepare_local_inputs.py /path/to/403532007-RAG-Project.zip
-```
-
-This creates `local_inputs/corpus`, `local_inputs/pairs`, and `local_inputs/rag_test`. Keep these private until redistribution rights have been verified. Upload each folder as a separate **private Kaggle dataset** and attach only the corresponding datasets to each notebook. For Stage 5 use the dataset slug `stage2-rag-test-200-audited-corrected` or update `AUDITED_RAG_TEST_CANDIDATES` in both configuration and input-location cells to match your actual mount. The final audited file must retain its original name `rag_test_200_audited_corrected.jsonl`; it has a guard for the corrected disambiguated question `rag_q_000004`.
-
-1. Import the Stage 3 notebook; attach corpus, pairs and corrected RAG test. Run all cells. Save output ZIP and metrics.
-2. Import Stage 4; attach the same inputs. Run all cells, preserve the best-model ZIP and retrieval results. Extract the model ZIP and attach the folder containing `config.json` and model weights to subsequent notebooks. Expected model directory: `e5_base_persian_wiki_rag_best_epoch`.
-3. Stage 5: attach corpus, corrected RAG test and trained model; set the API secret and review pinned dependency install cells. First run a 20-question check with `MAX_RAG_QUESTIONS = 20` (separate output); use 200 for the final evaluation. Save the full result ZIP `stage5_gpt_complete_sentence_results_v8_audited_retrieval.zip`.
-4. Stage 6: attach the **complete** Stage 5 results ZIP (or extracted `results/`); set `STAGE5_ZIP_PATH` or `STAGE5_RESULTS_DIR_OVERRIDE` to the mounted path. The summary JSON alone cannot reproduce the paired analysis.
-   The supplementary private archive `final_delivery_RAG_v8_enhanced (2).zip` contains the complete Stage 5 results ZIP in `02_stage_outputs/`. If you possess it, you may skip the new Stage 5 run and attach that inner ZIP directly to Stage 6. This route reanalyzes saved outputs and requires neither retriever training nor paid LLM API calls. Do not publish the raw archive without verifying redistribution rights.
-5. Stage 7: attach corpus, model and `rag_eval_100-2.json` if you have permission to use the instructor-provided test. This test file is not part of the supplied archive, so the original external test cannot be rerun from this repository alone.
-
-### Route B — regenerate the corpus and QA data
-
-Attach the original Persian Wikipedia text dataset to Stage 1 and run it. Attach its processed outputs (including `corpus_passages.jsonl` and `document_splits.json`) to Stage 2a, generate query-passage pairs, run Stage 2b with the internal test pairs available, and use the generated pairs plus the independent RAG question set as inputs to Stage 2c. Keep only the intended input files attached: notebooks discover paths recursively and duplicate filename variants may select unintended files. Manually review and correct the audited questions before using Stage 5; a newly generated set is not identical to the historic corrected set. Follow Route A from Stage 3. Stage 2 can incur significant API usage; use pilot configuration before a full run. For published comparisons, record all package versions, corpus checksum, question-set checksum and model identifiers. Exact historical environment lockfiles were not supplied.
-
-## Recorded results (historical, not rerun here)
+## Results
 
 ### Internal retrieval test (449 queries, Stage 4)
 
@@ -100,32 +93,54 @@ Attach the original Persian Wikipedia text dataset to Stage 1 and run it. Attach
 
 Fine-tuning improved several internal metrics, but the external retrieval results declined; the RAGAS results were mixed. External relevance labels were approximated using answer matching, so external retrieval metrics are not equivalent to curated passage-ID recall. RAGAS is an LLM-based evaluation, not a clinical or human ground-truth assessment. These results do not establish universal improvement.
 
-## Saved figures and paired analysis (Stage 6)
-
-The supplementary archive contains nine original aggregate plots and the complete historical Stage 6 outputs. Only aggregate plots and tables have been added here; raw passages, generated responses, question-level records, course report documents and model weights remain outside this repository.
+### Paired analysis
 
 ![Validation metrics by epoch](results/figures/fig03_validation_metrics_by_epoch.png)
 
-![Audited RAG test retrieval](results/figures/fig05_audited_rag_retrieval.png)
-
-![Audited RAGAS results](results/figures/fig06_ragas_v8.png)
+![Internal RAGAS evaluation](results/figures/fig06_ragas_v8.png)
 
 ![Paired Gold Hit@3 transitions](results/figures/fig08_hit3_transitions.png)
 
-On the 200-question audited RAG test, 181 questions were hits for both retrievers, 7 only for fine-tuned E5, 3 only for base E5, and 9 for neither. The exact two-sided McNemar test yielded p = 0.34375; the observed Hit@3 increase is not statistically significant at 0.05. Saved paired RAGAS tests are exploratory (unadjusted for multiple comparisons). The full aggregate tables are in [results/stage6](results/stage6/) and all nine figures in [results/figures](results/figures/).
+On the 200-question audited RAG benchmark, both retrievers retrieved the reference passage in their top three for 181 questions. Fine-tuned E5 succeeded exclusively on 7, base E5 on 3, and neither on 9. The two-sided exact McNemar test gives p = 0.34375; the observed Hit@3 difference is not statistically significant at the 0.05 level. Paired RAGAS tests are exploratory and unadjusted for multiple comparisons.
 
-The supplemental archive was checked against the original coursework: all eight overlapping notebooks have identical source code, and the core corpus, split definitions, pair sets, corrected RAG-test set, Stage 3/4 metrics and Stage 5 summary match byte-for-byte. It includes the complete Stage 5 result bundle, but does not include the trained E5 checkpoint or the instructor's external test file. The historical Stage 6 outputs have not been rerun in this packaging update.
+See [aggregate results](results/), [statistical analysis](results/stage6/) and [all nine figures](results/figures/).
 
-## Repository contents and verification
-
-- `notebooks/`: nine cleaned notebooks across seven stages.
-- `results/`: saved aggregate metrics from original runs, external metrics extracted from saved notebook displays, and a fresh dataset integrity audit.
-- `scripts/prepare_local_inputs.py`: extracts named input files from the private archive.
-- `scripts/check_release.py`: offline syntax and basic credential-pattern checks.
-- `results/release_validation.txt`: static-check log. All notebook outputs have been removed to reduce inadvertent data/key exposure; original metrics remain available separately.
+## Getting started
 
 ```bash
+git clone https://github.com/Alireza-Kazemifard/persian-wikipedia-rag.git
+cd persian-wikipedia-rag
 python scripts/check_release.py
+python scripts/summarize_results.py
 ```
 
-No GPU training or paid API execution was performed during this packaging review. Model weights, source corpus, generated question datasets, answer HTML reports, and instructor-provided test are deliberately not distributed here. Obtain permissions and verify upstream dataset/model licenses (including Wikipedia attribution/share-alike obligations) before redistribution. No code license is assigned automatically; the author should choose one after verifying source ownership. The original coursework and private archive remain the authoritative experimental record.
+These commands require Python 3.10+ and no API key or GPU. They validate notebook syntax and summarize the recorded aggregate evaluation. They do not train the retriever or generate new answers.
+
+For full experiments, follow the [execution guide](docs/REPRODUCIBILITY.md). The notebooks target Kaggle; use separate sessions for each stage. The guide specifies the input datasets, dependency setup, API configuration and output handoffs.
+
+## Repository structure
+
+```text
+notebooks/             Seven experimental stages (nine notebooks)
+results/               Aggregate metrics, integrity audit and figures
+scripts/               Input preparation and offline validation tools
+docs/                  Experimental execution guide
+LICENSE                MIT software license
+```
+
+## Data availability and limitations
+
+The repository contains the experimental implementation and aggregate results. The Wikipedia corpus, generated question datasets, fine-tuned checkpoint, individual answer records and instructor-provided external test are not distributed with the code. Exact historical reruns require the corresponding original artifacts and compatible model/API versions. The source dataset is linked in the execution guide; newly generated evaluation sets define new experiments rather than exact reproductions.
+
+Internal fine-tuning gains do not consistently transfer to the external benchmark. External retrieval relevance is approximated by answer matching, rather than manually curated passage labels. RAGAS scores are model-based estimates, and the document-ID audit does not rule out all semantic overlap or pretraining exposure. Stage 3/4 optional RAG-split scores and Stage 5 scores may use different question-set versions; they should not be compared as a matched benchmark.
+
+## References
+
+- [Persian Wikipedia Dataset](https://www.kaggle.com/datasets/miladfa7/persian-wikipedia-dataset)
+- [Multilingual E5](https://huggingface.co/intfloat/multilingual-e5-base)
+- [FAISS](https://github.com/facebookresearch/faiss)
+- [RAGAS](https://github.com/explodinggradients/ragas)
+
+## License
+
+The project source code and associated documentation are licensed under the [MIT License](LICENSE). External datasets, model weights, APIs and dependencies are governed by their respective licenses or terms; this license does not grant rights to those materials.

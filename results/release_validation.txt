@@ -9,4 +9,4 @@ OK notebooks/stage6/06_final_analysis_v8_report_assets.ipynb
 OK notebooks/stage7/07_external_test_evaluation.ipynb
 Parsed code cells: 115
 
-Static notebook check only; no model or API execution.
+Scope: notebook syntax, cleared outputs and basic credential-pattern checks.
