@@ -114,7 +114,7 @@ python scripts/check_release.py
 python scripts/summarize_results.py
 ```
 
-These commands require Python 3.10+ and no API key or GPU. They validate notebook syntax and summarize the recorded aggregate evaluation. They do not train the retriever or generate new answers.
+These commands require Python 3.10+ and no API key or GPU. They validate notebook syntax and recalculate the recorded paired evaluation from the distributed numeric records. They do not train the retriever or generate new answers.
 
 For full experiments, follow the [execution guide](docs/REPRODUCIBILITY.md). The notebooks target Kaggle; use separate sessions for each stage. The guide specifies the input datasets, dependency setup, API configuration and output handoffs.
 
@@ -128,11 +128,24 @@ docs/                  Experimental execution guide
 LICENSE                MIT software license
 ```
 
-## Data availability and limitations
+## Datasets and model checkpoint
 
-The repository contains the experimental implementation and aggregate results. The Wikipedia corpus, generated question datasets, fine-tuned checkpoint, individual answer records and instructor-provided external test are not distributed with the code. Exact historical reruns require the corresponding original artifacts and compatible model/API versions. The source dataset is linked in the execution guide; newly generated evaluation sets define new experiments rather than exact reproductions.
+| Artifact | Location | Access |
+|---|---|---|
+| Raw Persian Wikipedia | [Kaggle source](https://www.kaggle.com/datasets/miladfa7/persian-wikipedia-dataset) | Public source |
+| Processed corpus (50,035 passages) | [Stage 1](https://www.kaggle.com/datasets/alirezakazemifard/stage1-prepared-corpus-v5-fixed) | Public |
+| Audited query–passage pairs (5,780) | [Stage 2](https://www.kaggle.com/datasets/alirezakazemifard/stage2-hybrid-final-audited-for-stage3) | Public |
+| Corrected 200-question benchmark | [Q200](https://www.kaggle.com/datasets/alirezakazemifard/stage2-rag-test-200-audited-corrected) | Public |
+| Fine-tuned E5 (epoch 2) | [Model checkpoint](https://www.kaggle.com/datasets/alirezakazemifard/e5-base-persian-wiki-rag-best-epoch-model) | Public |
+| Complete Stage 5 records | [Evaluation artifacts](https://www.kaggle.com/datasets/alirezakazemifard/stage5-gpt-complete-sentence-results-v8) | Public |
+| External 100-question benchmark | [External test](https://www.kaggle.com/datasets/alirezakazemifard/rag-eval-100) | Public (third-party benchmark; subject to its terms) |
+| Pre-audit query/QA inputs | [Stage 2 raw](https://www.kaggle.com/datasets/alirezakazemifard/stage2-final-query-rag-raw) | Restricted |
 
-Internal fine-tuning gains do not consistently transfer to the external benchmark. External retrieval relevance is approximated by answer matching, rather than manually curated passage labels. RAGAS scores are model-based estimates, and the document-ID audit does not rule out all semantic overlap or pretraining exposure. Stage 3/4 optional RAG-split scores and Stage 5 scores may use different question-set versions; they should not be compared as a matched benchmark.
+The repository distributes aggregate and per-question numeric results, including [paired retrieval outcomes](results/stage6/paired_retrieval_transitions.csv) and [paired RAGAS scores](results/stage6/paired_ragas_scores_and_deltas.csv). The processed corpus, audited pairs, corrected internal benchmark, fine-tuned checkpoint and full Stage 5 records are available separately on Kaggle, as is the external benchmark. Dataset access and reuse are subject to the respective terms. Pre-audit inputs are not part of the public release; Stage 2a/2b can be run to generate new inputs for the audit stage. [Artifact manifest](docs/artifact_manifest.json) provides SHA-256 checksums for archived experimental inputs and Stage 5 records. The Stage 5 benchmark uses `rag_test_200_audited_corrected.jsonl` (200 records); the optional Stage 3/4 QA file is a distinct historical version and must not be substituted. See the [execution guide](docs/REPRODUCIBILITY.md) for exact stage inputs and verification.
+
+## Limitations
+
+Internal fine-tuning gains do not consistently transfer to the external benchmark. External retrieval relevance is approximated by answer matching, rather than manually curated passage labels. RAGAS scores are model-based estimates, and the document-ID audit does not rule out all semantic overlap or pretraining exposure. Stage 3/4 optional RAG-split scores and Stage 5 scores may use different question-set versions; they should not be compared as a matched benchmark. Exact historical reruns require the original artifacts and compatible model/API versions; newly generated evaluation sets define new experiments.
 
 ## References
 

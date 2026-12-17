@@ -1,0 +1,903 @@
+{
+  "schema_version": 1,
+  "resources": {
+    "S1": {
+      "url": "https://www.kaggle.com/datasets/alirezakazemifard/stage1-prepared-corpus-v5-fixed",
+      "access": "public (owner-reported)"
+    },
+    "S2": {
+      "url": "https://www.kaggle.com/datasets/alirezakazemifard/stage2-hybrid-final-audited-for-stage3",
+      "access": "public (owner-reported)"
+    },
+    "Q200": {
+      "url": "https://www.kaggle.com/datasets/alirezakazemifard/stage2-rag-test-200-audited-corrected",
+      "access": "public (owner-reported)"
+    },
+    "R5": {
+      "url": "https://www.kaggle.com/datasets/alirezakazemifard/stage5-gpt-complete-sentence-results-v8",
+      "access": "public (owner-reported)"
+    },
+    "M4": {
+      "url": "https://www.kaggle.com/datasets/alirezakazemifard/e5-base-persian-wiki-rag-best-epoch-model",
+      "access": "public (owner-reported)"
+    },
+    "Q100": {
+      "url": "https://www.kaggle.com/datasets/alirezakazemifard/rag-eval-100",
+      "access": "public (owner-reported)"
+    },
+    "S2R": {
+      "url": "https://www.kaggle.com/datasets/alirezakazemifard/stage2-final-query-rag-raw",
+      "access": "restricted"
+    }
+  },
+  "files": [
+    {
+      "resource": "S1",
+      "path": "data/processed/corpus_passages.jsonl",
+      "sha256": "a36bdb584b42e7143f7a2efd46b9838359cbba9c14f13ae634eb7abe79603010",
+      "bytes": 77046539,
+      "records": 50035,
+      "notes": ""
+    },
+    {
+      "resource": "S1",
+      "path": "data/processed/documents_core_500.jsonl",
+      "sha256": "3ce27ad22ee92bb639adc10c4e81e45f0a2890bbdd33d0fd3c363732e965d758",
+      "bytes": 7263042,
+      "records": 500,
+      "notes": ""
+    },
+    {
+      "resource": "S1",
+      "path": "data/processed/document_splits.json",
+      "sha256": "ada3b0c830bb83d26c410272d700f5b73e2b5b81571eff04eaa602e59b501f84",
+      "bytes": 50190,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "S1",
+      "path": "data/processed/documents_used.jsonl",
+      "sha256": "8dd0593499ee3d04e1da84578a6c9d461a6b418dc4e612354948ddf0e7d42bee",
+      "bytes": 31848364,
+      "records": 2777,
+      "notes": ""
+    },
+    {
+      "resource": "S2",
+      "path": "data/train_pairs.jsonl",
+      "sha256": "4704327c152b04797b957400560d5f89bad9c6a0f2b580dd457199bd807ad4c8",
+      "bytes": 9745361,
+      "records": 4984,
+      "notes": ""
+    },
+    {
+      "resource": "S2",
+      "path": "data/valid_pairs.jsonl",
+      "sha256": "689e4363e91b4f9a7e954efb07b9f7107c8dc7f6599790813fa622dd9ed4a8ea",
+      "bytes": 671154,
+      "records": 347,
+      "notes": ""
+    },
+    {
+      "resource": "S2",
+      "path": "data/test_pairs_internal.jsonl",
+      "sha256": "d47bcf9490d6c31bbbde92f19479bbbffd947a6ef8465088490b53c0fae36769",
+      "bytes": 853789,
+      "records": 449,
+      "notes": ""
+    },
+    {
+      "resource": "S2",
+      "path": "data/rag_test_200.jsonl",
+      "sha256": "d8b4961360698ce71abdca3bf9dd8c8ddbb5002cc997c47cfe9925333d2b046b",
+      "bytes": 383208,
+      "records": 200,
+      "notes": "Historical optional Stage 3/4 QA file; not Stage 5 benchmark."
+    },
+    {
+      "resource": "Q200",
+      "path": "rag_test_200_audited_corrected.jsonl",
+      "sha256": "ae912227ff325ca005ed97e992b2a566f2cccf3003d75c322acc9880b427dafe",
+      "bytes": 383371,
+      "records": 200,
+      "notes": "Exact corrected Stage 5 evaluation input."
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_preflight_scores.csv",
+      "sha256": "a96cb1472c3c8208a771b32474fd534a38423b163d080e07aadae474c5ecb924",
+      "bytes": 24373,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_delta_finetuned_minus_base.csv",
+      "sha256": "dd7da43fbe96b03add83eb9fc98df5c396ad38f541815582ffacf9446ab3b729",
+      "bytes": 279,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_scores_all.csv",
+      "sha256": "1f75426f48ac0ba2f74963738e2a07dce9e4dbc15a03defea95b21d636a0c169",
+      "bytes": 949072,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/rag_qualitative_with_official_ragas_scores.csv",
+      "sha256": "3511fdfac39745d1bb239322dfb2158164a999cbe6c36399d4cd641ce6782dc0",
+      "bytes": 949072,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/retrieval_metrics_delta_finetuned_minus_base_audited_rag.csv",
+      "sha256": "632e80ee59fed0323784573a21bb181f0a644eb9188e782c6cf1132813b106d5",
+      "bytes": 329,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_input_base_vs_finetuned.csv",
+      "sha256": "67360ae0bba2c67ba5eec687d3d14d3a047d668fa7340dbe5291a7ef5b371b9a",
+      "bytes": 932715,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/retrieval_metrics_audited_rag.csv",
+      "sha256": "35b64613c130b8dbe6a6cf9e9205d01ee71cb9575b06617227f7379e07f0cdb1",
+      "bytes": 369,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/rag_retrieval_context_summary.csv",
+      "sha256": "e9fe38b8865514641824691f5b1a0b3f56e964f667d5f88b616073933ff9517c",
+      "bytes": 155,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_nan_diagnostics.csv",
+      "sha256": "9620e89f992877b5f609d88b1f599c5afdddd7a28b3b81cdd5b8f62f0e428b63",
+      "bytes": 292,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_summary_base_vs_finetuned.csv",
+      "sha256": "23c6c2324153913f6d0a5ef14a26630b56e738fcd880100763cd6363de25fa2e",
+      "bytes": 297,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_scores_base_e5.csv",
+      "sha256": "2de897e77b6ee10fd9e19affd715ed50bd3427b752a8e07353e13bd63f6e1f2d",
+      "bytes": 475983,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_scores_finetuned_e5.csv",
+      "sha256": "e3b7bb9d14d7fdf2599a28cd868aeb0d57092fa0f13486d5fec8d7835d7bebca",
+      "bytes": 473309,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/stage5_official_ragas_summary.json",
+      "sha256": "0eeee957c254ed65df9db318ce9984919e2392271a0f174aa9c42f6af1ae5fca",
+      "bytes": 5024,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/details/retrieved_contexts_base_vs_finetuned.jsonl",
+      "sha256": "1a0fbaf070929b0a2898b49810293a840c8ffd7b0c58ff9223c78a850a0e02ed",
+      "bytes": 1303497,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/details/rag_generated_answers_base_vs_finetuned.jsonl",
+      "sha256": "1bd6ae8c38f299651251b5f5cc1cb9f0286e3553779f7c5390712270fb510afa",
+      "bytes": 1423061,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/plots/official_ragas_base_vs_finetuned.png",
+      "sha256": "99a284165ebaf029ff217308a3bf8cc2298356dc6570e3f2047e5ec333e3365a",
+      "bytes": 44966,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/plots/base_vs_finetuned_e5_audited_rag_retrieval.png",
+      "sha256": "956b87cf14e0a5dc84b40e44e525a5e1ab6da3dbc881c83e0256fdae111e0117",
+      "bytes": 57720,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_finetuned_e5_0010_0015.csv",
+      "sha256": "f6e274d3d1096853bc983f0c1e63c214a25a0d1f1160842d2f2d57747f15dbbd",
+      "bytes": 12246,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_finetuned_e5_0160_0165.csv",
+      "sha256": "5ea0da753a07cfb59b857e6353c902e8cb4d93455f3bdb90eb63172eccc52057",
+      "bytes": 12096,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_base_e5_0005_0010.csv",
+      "sha256": "144e5d7fffcd322f1fc1682be446c79c41de9a0f6178818ad79e19e37fde9a3d",
+      "bytes": 11470,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_finetuned_e5_0180_0185.csv",
+      "sha256": "2e00867ff4f66def5bdff99f377e54ce5acf3ee9f3441e9b8879545169d726ba",
+      "bytes": 11421,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_finetuned_e5_0025_0030.csv",
+      "sha256": "9242c03f9b19b7a939f6f0801ec0a5b23db393949d1ed6d6cff9f363d71b771f",
+      "bytes": 10664,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_base_e5_0170_0175.csv",
+      "sha256": "9a9dbcd37ea1398f8696d73ed2beaad04076a8c4858ff3be453a33bd13633af6",
+      "bytes": 12000,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_finetuned_e5_0070_0075.csv",
+      "sha256": "5d6d3c64ac5ca6208bef4dc151d74d98171b2b3b700565348a46b5bc2345d607",
+      "bytes": 13008,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_finetuned_e5_0060_0065.csv",
+      "sha256": "9c8c5421f1a27aa3ed1b34239f4ac519ed4909fc41880377e4a4bf56d77f7a55",
+      "bytes": 11383,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_finetuned_e5_0015_0020.csv",
+      "sha256": "ad718dd098f5b5515cd538f933df75ee7dd3492c69d2e6b2583182ad0e16a883",
+      "bytes": 11830,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_base_e5_0155_0160.csv",
+      "sha256": "3927ef8ea5d3ec7a95d966368e56f07d290ec26841bf1839f79a5bb48ddbe159",
+      "bytes": 11199,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_finetuned_e5_0030_0035.csv",
+      "sha256": "8a7f848496f40e117f2985769355c6dd0c6824283851399067387f022f42b957",
+      "bytes": 10623,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_finetuned_e5_0080_0085.csv",
+      "sha256": "e72886ba5fbdc5172fccad1f44b9e6873a73fb51912066c9beabd89fa3b1a219",
+      "bytes": 12410,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_base_e5_0090_0095.csv",
+      "sha256": "340bc507badc42e51fe97adab1512ad461abfc0ff22854dc09c9646327532232",
+      "bytes": 11672,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_finetuned_e5_0100_0105.csv",
+      "sha256": "be98d39235556af96f60a5b028eba81e544b17bad0fd53bbfc36f4bc96f740ad",
+      "bytes": 12240,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_finetuned_e5_0170_0175.csv",
+      "sha256": "99c229940850c0ba1454b8779ef74a9fb7315d18cceb0fdd862ef087e71f7ccc",
+      "bytes": 12057,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_finetuned_e5_0095_0100.csv",
+      "sha256": "da9438bc2e5629b525fc64173946d20d3a8e33d75e360e2ba9a265f078c034b7",
+      "bytes": 12410,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_finetuned_e5_0115_0120.csv",
+      "sha256": "7b91402bc7be9cdc062ff6905241fc5cb90766142bae1a3aaf04288b420bc0c9",
+      "bytes": 12095,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_finetuned_e5_0045_0050.csv",
+      "sha256": "7a4285fac76ae90ed439d042df7c28758c3ba1540fbd16c06654061954d2948b",
+      "bytes": 11489,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_finetuned_e5_0125_0130.csv",
+      "sha256": "b4cdc3f49f68b9a44e49ae526d955217c189c8a4f53a12c133d38e2438d2a78a",
+      "bytes": 11650,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_base_e5_0070_0075.csv",
+      "sha256": "8b3007af8d1e0fa32655e2493c107e9202a2b35e6b0f862856a28bbae7ef38bf",
+      "bytes": 13068,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_finetuned_e5_0075_0080.csv",
+      "sha256": "87617a3892534c1c93ba3cc6b9df0e2faddd4fb53de7ee5257131600c8e63fd4",
+      "bytes": 11426,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_base_e5_0035_0040.csv",
+      "sha256": "0d37a3c74d4600e9878fd4e18b25066ee66f57a2ca654b6ea9f1c0aba1b0a908",
+      "bytes": 12737,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_finetuned_e5_0005_0010.csv",
+      "sha256": "9f05b6e87ad58a287d0536dc766b0f43fd529ea4935aacacb73b53b7b7ba5965",
+      "bytes": 11720,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_finetuned_e5_0185_0190.csv",
+      "sha256": "fa7aa553ed100d7a015dd05fb5b933012e823db93eda44bfd00a1e8522b7829e",
+      "bytes": 12188,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_base_e5_0050_0055.csv",
+      "sha256": "d870853efd8e45e10598f2b1d1994b19bf6182222bf2085deea82d50f09c24f4",
+      "bytes": 12246,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_finetuned_e5_0090_0095.csv",
+      "sha256": "b939c5151d928ab8255ebb53d489e51951478ea7f9b5a3362170e2b76f7334d1",
+      "bytes": 11131,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_finetuned_e5_0050_0055.csv",
+      "sha256": "1f04f052992458cdc2c72563aa6cff1f5475a1a7c1dc87e3fb90e43228baea16",
+      "bytes": 12193,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_finetuned_e5_0110_0115.csv",
+      "sha256": "5e9331fcf0753da895aa004eb844c339895e877e298a6c54f2a6d588015f1b0b",
+      "bytes": 12741,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_base_e5_0030_0035.csv",
+      "sha256": "377e377a27cf004b8824e1fd55ce2ac808c93c00438e44d7fe20c4b667af79e5",
+      "bytes": 10692,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_base_e5_0150_0155.csv",
+      "sha256": "8422378508bca9b7f6e3edd36d10ed0f5056bf9711b355c0bea231ecec8a2085",
+      "bytes": 12294,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_base_e5_0045_0050.csv",
+      "sha256": "f38e719a3a3745c7f6bd4095ed619655b37713170d1c65bd870d6ff637cab689",
+      "bytes": 11689,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_finetuned_e5_0135_0140.csv",
+      "sha256": "c4f24343187eebda1b9eda2081e2d00270decaa43d201b9e2b26fcb4ee2c164e",
+      "bytes": 12261,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_base_e5_0175_0180.csv",
+      "sha256": "c4bd74966aa33d71035c85c74918f4afc4045b5b2a478364ae5624068eede5eb",
+      "bytes": 12145,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_finetuned_e5_0040_0045.csv",
+      "sha256": "68f19d3091fbd9484547dfa0091f3cfd935c9fb0c6f9b77bda1a69f4a59326d8",
+      "bytes": 12204,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_base_e5_0085_0090.csv",
+      "sha256": "91fc5a52700da2a68f318ec93b9ee088e56dfd058b989b7dfd37c4351dc8ea0a",
+      "bytes": 12144,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_base_e5_0130_0135.csv",
+      "sha256": "dc8cd552c3e859468d2d4eded52ce3cdc4d5499a964a7b487fafdedb0d5553da",
+      "bytes": 12093,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_base_e5_0185_0190.csv",
+      "sha256": "a247da6152021b9b56451aff0fe8786e1816f67e52a3c1353bad78033b6dc8b2",
+      "bytes": 12366,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_base_e5_0190_0195.csv",
+      "sha256": "18991a918d721e07241d8c5b73e69928842f1abcf27d9614c789a1bbfe4e2a4d",
+      "bytes": 12523,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_finetuned_e5_0145_0150.csv",
+      "sha256": "2522b122b27756ab56f16c6f336cdc977b3ee6b241c2cbda12066b629b564d7d",
+      "bytes": 12311,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_finetuned_e5_0065_0070.csv",
+      "sha256": "e90df88204ae321b0d4ee5b81fc40ac867222fc59acb0ceecbca7cf6ee44e418",
+      "bytes": 12336,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_finetuned_e5_0150_0155.csv",
+      "sha256": "7c33328af82b52a9ca961779f91c4700c0e5c2c1ad82da7f611fb777264b8ea7",
+      "bytes": 12039,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_base_e5_0110_0115.csv",
+      "sha256": "56e3fb4a61372ac8a1d2d6dc60ab2f9dc0123bfe634f6535af862724c070d201",
+      "bytes": 12784,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_base_e5_0115_0120.csv",
+      "sha256": "362a1ed1cbf029fd1b68d3de108823daa052fbee02e5c4d5bc76e197d3db3df4",
+      "bytes": 12469,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_finetuned_e5_0105_0110.csv",
+      "sha256": "bcfd4adb23f298e68445ed64b3680e49b87b8c41fb47ce547780576370ff775c",
+      "bytes": 11999,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_finetuned_e5_0020_0025.csv",
+      "sha256": "e5efd9878ec658ef80e717772f1c55fb2567a94e3e1eef21bd8ea0e03cc0c8cb",
+      "bytes": 12179,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_finetuned_e5_0085_0090.csv",
+      "sha256": "a725b748b731bab7f8a44f03ae8febbcab1078537172cb1c46cbe013b6e670d5",
+      "bytes": 12028,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_finetuned_e5_0175_0180.csv",
+      "sha256": "ba8be9009dcfc054d9a00771c11d228ec5d0f2edd652c358bc4a048195ce39d7",
+      "bytes": 12116,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_finetuned_e5_0000_0005.csv",
+      "sha256": "50f64fa96b9992b19db648ded782dac433368ed416b56f6f9fb41f49c489863f",
+      "bytes": 12365,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_base_e5_0160_0165.csv",
+      "sha256": "f2968225218967d89f12cfe28a73dc659a04389722b995a3c00d4562103492dd",
+      "bytes": 12114,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_base_e5_0075_0080.csv",
+      "sha256": "92ba286fcd580e293d977f043ece7dfcb20a118c70f2dafd7106a5b97e9edbbf",
+      "bytes": 11522,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_base_e5_0145_0150.csv",
+      "sha256": "567cfef05b9db94bbc98462826802071a3d377c487186460fd74a7862cbe565f",
+      "bytes": 12101,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_finetuned_e5_0055_0060.csv",
+      "sha256": "aaa82a39cdb394561dc199b1718826742c022a1ccb3233a1080a245f3b267949",
+      "bytes": 11144,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_base_e5_0140_0145.csv",
+      "sha256": "58c17753869e3222f3e3b4fd1c75610a6acefc94635a794587374d709b143566",
+      "bytes": 13567,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_base_e5_0025_0030.csv",
+      "sha256": "2a9f96cfbd78e989296b40da9d3ea63f5bd140dbc78756b6fcd62fb2389e34b6",
+      "bytes": 11000,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_base_e5_0055_0060.csv",
+      "sha256": "b50eb5142467510b602028b023aa48b82e33ecb1c0516fab65c10f8b7ccf4c51",
+      "bytes": 11328,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_base_e5_0105_0110.csv",
+      "sha256": "bd6d945a3590a85ee893722226bf58e66de545e8634f2cad6a67dc1c53676c7c",
+      "bytes": 12503,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_base_e5_0010_0015.csv",
+      "sha256": "aed18cc06cfc9c88f02f4568a9e73488ed1c44511383120de8c00bfd95f54844",
+      "bytes": 12617,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_base_e5_0080_0085.csv",
+      "sha256": "29483af8e0f62d5386ab396553f3a6b509251c71fa8f8e13f990b19e7dc35364",
+      "bytes": 12272,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_base_e5_0135_0140.csv",
+      "sha256": "b7462f0c0c1e0e0c39ee62759104c53b51a482a2ef110d8f433daa39b3efc748",
+      "bytes": 12346,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_finetuned_e5_0120_0125.csv",
+      "sha256": "4b931ae79c6ec30a1afeac08282981609efdec36d2ffe22e558b63334ff1fbb2",
+      "bytes": 12429,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_base_e5_0065_0070.csv",
+      "sha256": "277ac354143f764a9f6b402966f62e5cd6d2d1bc14f079f7a318469ee1b3a8be",
+      "bytes": 12516,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_base_e5_0195_0200.csv",
+      "sha256": "4ad05ad5177cf7ba67a89e9f8b38d3b5a41da21ac5215de3c0cafc6eaa953d0c",
+      "bytes": 12341,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_base_e5_0180_0185.csv",
+      "sha256": "271dd72ecefef3f474ab7da631c4c51bedc9a36c6cdcc23bcdd7f76a732f4335",
+      "bytes": 11729,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_base_e5_0125_0130.csv",
+      "sha256": "7bfb82b7c11cd7093e77d565c2e100253302c8b58a1493937d118e9b11b31f2c",
+      "bytes": 11767,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_base_e5_0040_0045.csv",
+      "sha256": "acceea92db497780d4d85625918f9564936c3cae87a1226260ca4e07867382ab",
+      "bytes": 11624,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_finetuned_e5_0195_0200.csv",
+      "sha256": "83c41bf2b62b9ad16a5714e5f5e349603712e928212ac60fe0b390d4e0c1d45a",
+      "bytes": 12178,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_base_e5_0000_0005.csv",
+      "sha256": "471f41746615b245d90da9785da682d02c297a2796a845ef4738ab5ec4e3a320",
+      "bytes": 12232,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_finetuned_e5_0035_0040.csv",
+      "sha256": "4d22a21a8699e5551633bf2f452aa418fb5d533e8de9825e6fe84a705e6d9e37",
+      "bytes": 12932,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_finetuned_e5_0190_0195.csv",
+      "sha256": "a1b20833f749747ff76be849fae3f9d5f3d24ff20bb213f4ef847d41f8044c09",
+      "bytes": 12281,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_finetuned_e5_0130_0135.csv",
+      "sha256": "a38ae64af2aedcefd8b4ea2cc89a74cfdf1559d79815e6d36bc183d7cdf98af2",
+      "bytes": 11975,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_base_e5_0060_0065.csv",
+      "sha256": "96c2ef079a4edb553328ebd2068152dbfc4e87cf07f52ee01e8a974fc5537079",
+      "bytes": 11605,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_base_e5_0100_0105.csv",
+      "sha256": "de7bea399bfa866f7d629c3590acb3d096bf768fc7b525998b05cfad9751b3e0",
+      "bytes": 12420,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_base_e5_0095_0100.csv",
+      "sha256": "7083d96b051f32932b1f340ab29b06031bae8c73da172581f07ed2d9ba289bc5",
+      "bytes": 12150,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_base_e5_0165_0170.csv",
+      "sha256": "c7b44f574bfa75f9004e455a2c7060fae96623bf0bfefe20bcfe9bcc2e411a46",
+      "bytes": 12997,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_base_e5_0015_0020.csv",
+      "sha256": "a3f48f7391d9aebf7d9ce10c7360530a433b85adccdfe73b6f7a6dce92c5ccd5",
+      "bytes": 11385,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_finetuned_e5_0155_0160.csv",
+      "sha256": "f9a38ef28607a6bd953768a3299203d6f38100cb72133359390b3c55d6a37034",
+      "bytes": 11481,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_base_e5_0120_0125.csv",
+      "sha256": "47e26a826fa4edea5d10875a82621836dc7276926552e7281a642cd7ebfb22b8",
+      "bytes": 12432,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_base_e5_0020_0025.csv",
+      "sha256": "d7f545ad681a244ad6d94797dfaccd48931feb8d7cbce5f0c0b2d160095b89b8",
+      "bytes": 12404,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_finetuned_e5_0140_0145.csv",
+      "sha256": "e431e6932493221f00050a456160105276988c1eee6802f41cf3ed8a4afa3bf7",
+      "bytes": 13702,
+      "records": null,
+      "notes": ""
+    },
+    {
+      "resource": "R5",
+      "path": "results/ragas_official_batches/ragas_finetuned_e5_0165_0170.csv",
+      "sha256": "73ef815fdc4c02aa705d44e2ce68f5416588ee4dbeebfa79981398b922dda1ab",
+      "bytes": 12908,
+      "records": null,
+      "notes": ""
+    }
+  ],
+  "unverified_files": {
+    "M4": [
+      "e5_base_persian_wiki_rag_best_epoch/"
+    ],
+    "Q100": [
+      "rag_eval_100-2.json"
+    ],
+    "S2R": [
+      "train_pairs.jsonl",
+      "valid_pairs.jsonl",
+      "test_pairs_internal.jsonl",
+      "rag_test_200.jsonl"
+    ]
+  },
+  "benchmark_version": {
+    "stage5": "Q200",
+    "records": 200,
+    "different_records_vs_S2_optional": 17,
+    "changed_question_texts": 16
+  }
+}
