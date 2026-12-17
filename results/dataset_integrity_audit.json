@@ -1,0 +1,43 @@
+{
+  "corpus_passages": 50035,
+  "document_counts": {
+    "train": 400,
+    "valid": 50,
+    "test": 50,
+    "corpus_only": 2277
+  },
+  "document_overlap": {
+    "train/valid": 0,
+    "test/train": 0,
+    "test/valid": 0,
+    "corpus_only/train": 0,
+    "corpus_only/valid": 0,
+    "corpus_only/test": 0
+  },
+  "pairs": {
+    "train_pairs.jsonl": {
+      "rows": 4984,
+      "missing_passage_refs": 0,
+      "document_or_split_mismatches": 0,
+      "unique_passages": 4984
+    },
+    "valid_pairs.jsonl": {
+      "rows": 347,
+      "missing_passage_refs": 0,
+      "document_or_split_mismatches": 0,
+      "unique_passages": 347
+    },
+    "test_pairs_internal.jsonl": {
+      "rows": 449,
+      "missing_passage_refs": 0,
+      "document_or_split_mismatches": 0,
+      "unique_passages": 449
+    },
+    "rag_test_200_audited_corrected.jsonl": {
+      "rows": 200,
+      "missing_passage_refs": 0,
+      "document_or_split_mismatches": 0,
+      "unique_passages": 200
+    }
+  }
+}

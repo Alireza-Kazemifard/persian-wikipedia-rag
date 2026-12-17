@@ -1,0 +1,5 @@
+﻿transition,count,rate
+both_hit,181,0.905
+finetuned_only,7,0.035
+base_only,3,0.015
+neither_hit,9,0.045

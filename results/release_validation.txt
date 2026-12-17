@@ -1,0 +1,12 @@
+OK notebooks/stage1/01-prepare-corpus-v5-clean-chunking.ipynb
+OK notebooks/stage2/02a_generate_query_passage_pairs_deepseek_strict.ipynb
+OK notebooks/stage2/02b_generate_rag_test_set_deepseek_strict.ipynb
+OK notebooks/stage2/02c_stage2_quality_audit_filter.ipynb
+OK notebooks/stage3/03_baseline_retrieval_faiss.ipynb
+OK notebooks/stage4/04_finetune_e5_best_epoch_validation.ipynb
+OK notebooks/stage5/05_rag_generation_ragas_v8.ipynb
+OK notebooks/stage6/06_final_analysis_v8_report_assets.ipynb
+OK notebooks/stage7/07_external_test_evaluation.ipynb
+Parsed code cells: 115
+
+Static notebook check only; no model or API execution.

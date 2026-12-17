@@ -1,0 +1,2 @@
+﻿comparison,Recall@1_delta,Recall@5_delta,Recall@10_delta,Recall@50_delta,Gold Hit@3_delta,MRR@10_delta,nDCG@10_delta,MAP@10_delta
+finetuned_e5_minus_base_e5,0.0399999999999999,-0.01,-0.01,-0.01,0.0199999999999999,0.0187023809523809,0.0115213523701505,0.0187023809523809

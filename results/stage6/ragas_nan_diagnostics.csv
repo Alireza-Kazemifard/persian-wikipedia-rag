@@ -1,0 +1,3 @@
+﻿retriever,faithfulness_valid_n,context_precision_valid_n,context_recall_valid_n,answer_relevancy_valid_n,faithfulness_nan_rate,context_precision_nan_rate,context_recall_nan_rate,answer_relevancy_nan_rate
+base_e5,200,200,200,200,0.0,0.0,0.0,0.0
+finetuned_e5,200,200,200,200,0.0,0.0,0.0,0.0

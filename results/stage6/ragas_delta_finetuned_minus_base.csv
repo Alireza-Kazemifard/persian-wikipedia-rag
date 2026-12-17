@@ -1,0 +1,2 @@
+﻿comparison,scoring_method,faithfulness_delta,context_precision_delta,context_recall_delta,answer_relevancy_delta,gold_hit@3_delta
+finetuned_e5_minus_base_e5,official_ragas,0.03775,0.0187499999980627,0.015,0.0155957152001084,0.0199999999999999

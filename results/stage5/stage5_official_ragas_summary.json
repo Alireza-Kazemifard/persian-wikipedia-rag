@@ -1,0 +1,128 @@
+{
+  "stage": "stage5_official_ragas_evaluation",
+  "generated_at": "2026-06-26T12:17:09.504338+00:00",
+  "device": "cuda",
+  "corpus_path": "/kaggle/input/datasets/alirezakazemifard/stage1-prepared-corpus-v5-fixed/data/processed/corpus_passages.jsonl",
+  "rag_path": "/kaggle/input/datasets/alirezakazemifard/stage2-rag-test-200-audited-corrected/rag_test_200_audited_corrected.jsonl",
+  "finetuned_model_dir": "/kaggle/input/datasets/alirezakazemifard/e5-base-persian-wiki-rag-best-epoch-model/e5_base_persian_wiki_rag_best_epoch",
+  "max_rag_questions": 200,
+  "top_k_contexts": 3,
+  "retrievers": {
+    "base_e5": "intfloat/multilingual-e5-base",
+    "finetuned_e5": "/kaggle/input/datasets/alirezakazemifard/e5-base-persian-wiki-rag-best-epoch-model/e5_base_persian_wiki_rag_best_epoch"
+  },
+  "llm": {
+    "generator_model": "gpt-4o-mini",
+    "generation_prompt_version": "complete_sentence_persian_rag_answerer_v6_audited_input",
+    "ragas_judge_model": "grok-4-1-fast-reasoning",
+    "base_url": "https://api.avalai.org/v1"
+  },
+  "scoring_method": "official_ragas",
+  "summary": [
+    {
+      "retriever": "base_e5",
+      "n": 200,
+      "scoring_method": "official_ragas",
+      "faithfulness": 0.9305833333333333,
+      "context_precision": 0.9104166665938958,
+      "context_recall": 0.96,
+      "answer_relevancy": 0.818400493391696,
+      "gold_hit@3": 0.92
+    },
+    {
+      "retriever": "finetuned_e5",
+      "n": 200,
+      "scoring_method": "official_ragas",
+      "faithfulness": 0.9683333333333334,
+      "context_precision": 0.9291666665919585,
+      "context_recall": 0.975,
+      "answer_relevancy": 0.8339962085918045,
+      "gold_hit@3": 0.94
+    }
+  ],
+  "delta": [
+    {
+      "comparison": "finetuned_e5_minus_base_e5",
+      "scoring_method": "official_ragas",
+      "faithfulness_delta": 0.03775000000000006,
+      "context_precision_delta": 0.018749999998062705,
+      "context_recall_delta": 0.015000000000000013,
+      "answer_relevancy_delta": 0.015595715200108495,
+      "gold_hit@3_delta": 0.019999999999999907
+    }
+  ],
+  "retrieval_summary": [
+    {
+      "retriever": "base_e5",
+      "n": 200,
+      "gold_hit@3": 0.92,
+      "mean_gold_rank_if_found": 1.3928571428571428,
+      "not_found_in_top_search": 4
+    },
+    {
+      "retriever": "finetuned_e5",
+      "n": 200,
+      "gold_hit@3": 0.94,
+      "mean_gold_rank_if_found": 1.2989690721649485,
+      "not_found_in_top_search": 6
+    }
+  ],
+  "retrieval_metrics": [
+    {
+      "retriever": "base_e5",
+      "n": 200,
+      "Recall@1": 0.78,
+      "Recall@5": 0.97,
+      "Recall@10": 0.98,
+      "Recall@50": 0.98,
+      "Gold Hit@3": 0.92,
+      "MRR@10": 0.8605892857142856,
+      "nDCG@10": 0.8904866818881143,
+      "MAP@10": 0.8605892857142856,
+      "mean_gold_rank_if_found": 1.3928571428571428,
+      "not_found_in_top_search": 4
+    },
+    {
+      "retriever": "finetuned_e5",
+      "n": 200,
+      "Recall@1": 0.82,
+      "Recall@5": 0.96,
+      "Recall@10": 0.97,
+      "Recall@50": 0.97,
+      "Gold Hit@3": 0.94,
+      "MRR@10": 0.8792916666666666,
+      "nDCG@10": 0.9020080342582648,
+      "MAP@10": 0.8792916666666666,
+      "mean_gold_rank_if_found": 1.2989690721649485,
+      "not_found_in_top_search": 6
+    }
+  ],
+  "retrieval_delta": [
+    {
+      "comparison": "finetuned_e5_minus_base_e5",
+      "Recall@1_delta": 0.039999999999999925,
+      "Recall@5_delta": -0.010000000000000009,
+      "Recall@10_delta": -0.010000000000000009,
+      "Recall@50_delta": -0.010000000000000009,
+      "Gold Hit@3_delta": 0.019999999999999907,
+      "MRR@10_delta": 0.01870238095238097,
+      "nDCG@10_delta": 0.011521352370150506,
+      "MAP@10_delta": 0.01870238095238097
+    }
+  ],
+  "usage_totals_for_generation": {
+    "prompt_tokens": 304245,
+    "completion_tokens": 9738,
+    "total_tokens": 313983
+  },
+  "outputs": {
+    "ragas_summary": "/kaggle/working/nlp_rag_stage5_gpt_complete_sentence_top3_v8_audited_retrieval/results/ragas_summary_base_vs_finetuned.csv",
+    "ragas_delta": "/kaggle/working/nlp_rag_stage5_gpt_complete_sentence_top3_v8_audited_retrieval/results/ragas_delta_finetuned_minus_base.csv",
+    "ragas_scores_all": "/kaggle/working/nlp_rag_stage5_gpt_complete_sentence_top3_v8_audited_retrieval/results/ragas_official_scores_all.csv",
+    "generated_answers": "/kaggle/working/nlp_rag_stage5_gpt_complete_sentence_top3_v8_audited_retrieval/results/details/rag_generated_answers_base_vs_finetuned.jsonl",
+    "retrieval_metrics": "/kaggle/working/nlp_rag_stage5_gpt_complete_sentence_top3_v8_audited_retrieval/results/retrieval_metrics_audited_rag.csv",
+    "retrieval_delta": "/kaggle/working/nlp_rag_stage5_gpt_complete_sentence_top3_v8_audited_retrieval/results/retrieval_metrics_delta_finetuned_minus_base_audited_rag.csv",
+    "retrieval_plot": "/kaggle/working/nlp_rag_stage5_gpt_complete_sentence_top3_v8_audited_retrieval/results/plots/base_vs_finetuned_e5_audited_rag_retrieval.png",
+    "zip": "/kaggle/working/stage5_gpt_complete_sentence_results_v8_audited_retrieval.zip"
+  }
+}

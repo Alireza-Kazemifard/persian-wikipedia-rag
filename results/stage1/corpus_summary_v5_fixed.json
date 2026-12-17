@@ -1,0 +1,58 @@
+{
+  "version": "v5_fixed",
+  "generated_at": "2026-06-21T07:46:04.421075Z",
+  "core_documents": 500,
+  "total_used_documents": 2777,
+  "corpus_only_extra_documents": 2277,
+  "total_passages": 50035,
+  "passages_by_split": {
+    "train": 9656,
+    "valid": 639,
+    "test": 1193,
+    "corpus_only": 38547
+  },
+  "passages_by_core_flag": {
+    "True": 11488,
+    "False": 38547
+  },
+  "article_min_chars": 200,
+  "chunking": {
+    "method": "sentence_greedy_no_overlap_v5",
+    "min_passage_words": 30,
+    "target_passage_words": 60,
+    "max_passage_words": 90,
+    "hard_max_passage_words": 120,
+    "overlap_sentences": 0
+  },
+  "passage_word_stats": {
+    "avg": 69.52663135804937,
+    "median": 69,
+    "min": 30,
+    "max": 119
+  },
+  "passage_char_stats": {
+    "avg": 343.32441291096234,
+    "median": 342,
+    "min": 124,
+    "max": 2071
+  },
+  "dedupe_stats": {
+    "global_exact_duplicate": 158,
+    "local_substring_duplicate": 1
+  },
+  "final_exact_duplicate_hash_count": 0,
+  "adjacent_near_duplicate_pairs_jaccard_ge_0_80": 0,
+  "boundary_suspicious_no_terminal_punctuation_count": 3606,
+  "boundary_suspicious_ratio": 0.07206955131408015,
+  "source_files": [
+    "/kaggle/input/datasets/miladfa7/persian-wikipedia-dataset/Persian-WikiText-1.txt",
+    "/kaggle/input/datasets/miladfa7/persian-wikipedia-dataset/Persian-WikiText-2.txt",
+    "/kaggle/input/datasets/miladfa7/persian-wikipedia-dataset/Persian-WikiText-3.txt",
+    "/kaggle/input/datasets/miladfa7/persian-wikipedia-dataset/Persian-WikiText-4.txt",
+    "/kaggle/input/datasets/miladfa7/persian-wikipedia-dataset/Persian-WikiText-5.txt",
+    "/kaggle/input/datasets/miladfa7/persian-wikipedia-dataset/Persian-WikiText-6.txt",
+    "/kaggle/input/datasets/miladfa7/persian-wikipedia-dataset/Persian-WikiText-7.txt",
+    "/kaggle/input/datasets/miladfa7/persian-wikipedia-dataset/Persian-WikiText-8.txt",
+    "/kaggle/input/datasets/miladfa7/persian-wikipedia-dataset/Persian-WikiText-9.txt"
+  ]
+}

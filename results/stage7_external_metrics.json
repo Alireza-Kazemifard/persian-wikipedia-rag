@@ -1,0 +1,38 @@
+{
+  "source": "Saved display outputs in original Stage 7 notebook; not independently rerun",
+  "questions": 100,
+  "approximate_retrieval": [
+    {
+      "retriever": "base_e5",
+      "Recall@1": 0.37,
+      "GoldHit@3": 0.43,
+      "Recall@5": 0.48,
+      "Recall@10": 0.48,
+      "MRR@10": 0.409167
+    },
+    {
+      "retriever": "finetuned_e5",
+      "Recall@1": 0.33,
+      "GoldHit@3": 0.42,
+      "Recall@5": 0.46,
+      "Recall@10": 0.46,
+      "MRR@10": 0.3795
+    }
+  ],
+  "ragas": [
+    {
+      "retriever": "base_e5",
+      "faithfulness": 0.743333,
+      "context_precision": 0.779167,
+      "context_recall": 0.7,
+      "answer_relevancy": 0.672762
+    },
+    {
+      "retriever": "finetuned_e5",
+      "faithfulness": 0.751167,
+      "context_precision": 0.7275,
+      "context_recall": 0.725,
+      "answer_relevancy": 0.714251
+    }
+  ]
+}

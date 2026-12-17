@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+local_inputs/
+*.safetensors
+*.bin
+*.pt
+*.zip
+*.jsonl
